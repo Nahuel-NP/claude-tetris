@@ -150,3 +150,130 @@ kbd {
 #restart-btn:hover {
   background: #9bbdff;
 }
+
+/* ---- Generic modal (pause menu) ---- */
+.modal {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 20, 0.75);
+  backdrop-filter: blur(4px);
+  border-radius: 4px;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  padding: 24px 28px;
+  background: #1a1a25;
+  border: 1px solid #2a2a3a;
+  border-radius: 8px;
+  min-width: 240px;
+}
+
+#pause-menu-title {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: #7aa2f7;
+  margin-bottom: 4px;
+}
+
+.btn {
+  background: #7aa2f7;
+  color: #0f0f17;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 28px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: background 0.15s, transform 0.05s;
+  min-width: 180px;
+}
+
+.btn:hover {
+  background: #9bbdff;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-secondary {
+  background: #2a2a3a;
+  color: #e0e0e0;
+  border: 1px solid #3a3a5a;
+}
+
+.btn-secondary:hover {
+  background: #3a3a5a;
+}
+
+.btn-danger {
+  background: #e57373;
+  color: #0f0f17;
+}
+
+.btn-danger:hover {
+  background: #ef8a8a;
+}
+
+#pause-menu label[for="start-level-select"] {
+  margin-top: 8px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #555570;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+#start-level-select {
+  background: #2a2a3a;
+  color: #e0e0e0;
+  border: 1px solid #3a3a5a;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 14px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  min-width: 80px;
+}
+
+#start-level-select:focus {
+  border-color: #7aa2f7;
+}
+
+#controls-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 0;
+}
+
+#controls-list.hidden {
+  display: none;
+}
+
+#controls-list li {
+  font-size: 12px;
+  color: #888;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}

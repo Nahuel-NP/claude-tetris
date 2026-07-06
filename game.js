@@ -41,6 +41,8 @@ const overlayScore = document.getElementById('overlay-score');
 const restartBtn = document.getElementById('restart-btn');
 
 let board, current, next, score, lines, level, paused, gameOver, lastTime, dropAccum, dropInterval, animId;
+let currentStartLevel = 1;
+let inStartScreen = false; // defensively declared here too; Unit 2 owns the start screen
 
 function createBoard() {
   return Array.from({ length: ROWS }, () => new Array(COLS).fill(0));
@@ -227,16 +229,45 @@ function endGame() {
 }
 
 function togglePause() {
-  if (gameOver) return;
+  if (gameOver || inStartScreen) return;
   paused = !paused;
   if (!paused) {
+    hidePauseMenu();
     lastTime = performance.now();
     loop(lastTime);
   } else {
     cancelAnimationFrame(animId);
-    overlayTitle.textContent = 'PAUSA';
-    overlayScore.textContent = '';
-    overlay.classList.remove('hidden');
+    overlay.classList.add('hidden'); // ya no usamos el overlay para pausa
+    showPauseMenu();
+  }
+}
+
+function showPauseMenu() {
+  // Oculta cualquier modal de inicio si está abierto
+  const startScreen = document.getElementById('start-screen');
+  if (startScreen) startScreen.classList.add('hidden');
+  overlay.classList.add('hidden');
+  const pm = document.getElementById('pause-menu');
+  pm.classList.remove('hidden');
+  // Sincronizar el select con el nivel actual
+  const sel = document.getElementById('start-level-select');
+  if (sel) sel.value = String(currentStartLevel);
+}
+
+function hidePauseMenu() {
+  const pm = document.getElementById('pause-menu');
+  pm.classList.add('hidden');
+}
+
+function restartGame() {
+  // Unit 2 expone startGame(startLevel). Si existe, úsala; si no, llama init(startLevel).
+  if (typeof startGame === 'function') {
+    hidePauseMenu();
+    startGame(currentStartLevel);
+  } else {
+    // fallback: ocultar pausa y reiniciar
+    hidePauseMenu();
+    init(currentStartLevel);
   }
 }
 
@@ -275,6 +306,11 @@ function init() {
 }
 
 document.addEventListener('keydown', e => {
+  // Escape alterna pausa (pero no en start screen)
+  if (e.code === 'Escape') {
+    if (!inStartScreen && !gameOver) togglePause();
+    return;
+  }
   if (e.code === 'KeyP') { togglePause(); return; }
   if (paused || gameOver) return;
   switch (e.code) {
@@ -300,5 +336,20 @@ document.addEventListener('keydown', e => {
 });
 
 restartBtn.addEventListener('click', init);
+
+document.getElementById('resume-btn').addEventListener('click', () => {
+  if (gameOver || inStartScreen) return;
+  paused = false;
+  hidePauseMenu();
+  lastTime = performance.now();
+  loop(lastTime);
+});
+document.getElementById('restart-from-pause-btn').addEventListener('click', restartGame);
+document.getElementById('toggle-controls-btn').addEventListener('click', () => {
+  document.getElementById('controls-list').classList.toggle('hidden');
+});
+document.getElementById('start-level-select').addEventListener('change', e => {
+  currentStartLevel = parseInt(e.target.value, 10) || 1;
+});
 
 init();
